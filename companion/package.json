@@ -1,0 +1,16 @@
+{
+  "name": "claude-inforcer-companion",
+  "version": "1.0.0",
+  "description": "Companion server for Claude Inforcer - detects if Claude Code is running",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "claude",
+    "productivity",
+    "chrome-extension"
+  ],
+  "author": "Nitzan Selwyn",
+  "license": "MIT"
+}

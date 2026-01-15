@@ -1,0 +1,120 @@
+/* Claude Inforcer - Overlay Styles */
+
+#claude-inforcer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, rgba(15, 15, 25, 0.97) 0%, rgba(30, 20, 50, 0.97) 100%);
+  backdrop-filter: blur(10px);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+#claude-inforcer-overlay.visible {
+  opacity: 1;
+}
+
+.claude-inforcer-content {
+  text-align: center;
+  color: #ffffff;
+  padding: 40px;
+  max-width: 500px;
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.claude-inforcer-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  color: #d4a574;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.claude-inforcer-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.claude-inforcer-title {
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  background: linear-gradient(135deg, #d4a574 0%, #e8c4a0 50%, #d4a574 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.claude-inforcer-message {
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 24px;
+}
+
+.claude-inforcer-hint {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 32px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.claude-inforcer-dismiss {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.6);
+  padding: 12px 24px;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.claude-inforcer-dismiss:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.claude-inforcer-dismiss:active {
+  transform: scale(0.98);
+}
+
+/* Prevent scrolling when overlay is visible */
+body:has(#claude-inforcer-overlay.visible) {
+  overflow: hidden !important;
+}
